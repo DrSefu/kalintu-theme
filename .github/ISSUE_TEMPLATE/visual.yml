@@ -1,0 +1,31 @@
+name: Visuelle Abweichung
+description: Abweichung von einer offiziellen Ubuntu-Referenz dokumentieren
+title: "[Visual] "
+labels: [visual]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Komponente
+      placeholder: Ptyxis, Dock, Nautilus, GNOME Shell …
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Offizielle Referenzquelle
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Beobachtete Abweichung
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Auflösung, Skalierung und Farbmodus
+    validations:
+      required: true
+

@@ -1,0 +1,21 @@
+/* Hide Kali-specific Libadwaita artwork inside Ptyxis only. */
+window.ptyxis-window headerbar > windowhandle {
+    background-image: none;
+}
+
+window.ptyxis-window headerbar windowcontrols > button.image-button {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 999px;
+}
+
+window.ptyxis-window headerbar windowcontrols > button.image-button > image {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    color: inherit;
+}
+
+window.ptyxis-window headerbar windowcontrols > button.image-button:hover {
+    background-color: alpha(currentColor, 0.12);
+}

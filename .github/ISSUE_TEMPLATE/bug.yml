@@ -1,0 +1,39 @@
+name: Fehlerbericht
+description: Reproduzierbaren Fehler melden
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Beschreibung
+      description: Was ist passiert und was wurde erwartet?
+    validations:
+      required: true
+  - type: input
+    id: kali
+    attributes:
+      label: Kali-Version
+    validations:
+      required: true
+  - type: input
+    id: gnome
+    attributes:
+      label: GNOME-Version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduktion
+      description: Schritte und bereinigte Ausgabe ohne Geheimnisse
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Die Meldung enthält keine Passwörter, Tokens oder privaten Dokumente.
+          required: true
+

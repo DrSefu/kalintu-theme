@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Kalintu app grid icon">
+  <title>Kalintu app grid icon</title>
+  <g fill="#ffffff">
+    <!-- 3x3 app grid: dominant visual weight -->
+    <rect x="66" y="110" width="34" height="34" rx="7"/>
+    <rect x="111" y="110" width="34" height="34" rx="7"/>
+    <rect x="156" y="110" width="34" height="34" rx="7"/>
+
+    <rect x="66" y="155" width="34" height="34" rx="7"/>
+    <rect x="111" y="155" width="34" height="34" rx="7"/>
+    <rect x="156" y="155" width="34" height="34" rx="7"/>
+
+    <rect x="66" y="200" width="34" height="34" rx="7"/>
+    <rect x="111" y="200" width="34" height="34" rx="7"/>
+    <rect x="156" y="200" width="34" height="34" rx="7"/>
+  </g>
+
+  <!-- subtle dragon overlay, same master shape, visually secondary -->
+  <path opacity="0.72" fill="#ffffff" fill-rule="evenodd"
+        d="M 235 215 C 390 238 526 291 633 341 L 737 455 Q 807 491 858 531 L 908 617 L 994 678 L 960 777 L 938 732 Q 877 700 816 677 L 678 668 L 620 602 Q 544 620 489 686 C 505 825 596 941 762 1057 Q 585 972 395 844 L 339 713 Q 382 610 446 534 L 304 568 Q 411 504 530 470 C 422 419 302 391 156 402 Q 278 371 394 371 L 594 420 L 570 383 C 454 304 348 254 235 215 Z M 764 554 L 844 590 L 866 608 L 798 594 Z"
+        transform="translate(8 -10) scale(0.13)"/>
+</svg>

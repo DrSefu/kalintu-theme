@@ -1,0 +1,18 @@
+[package]
+name = "kalintu-diagnostics"
+description = "Deterministic, AI-readable diagnostics for Kalintu tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "kalintu_diagnostics"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kalintu-diagnose"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+

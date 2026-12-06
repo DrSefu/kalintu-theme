@@ -1,0 +1,58 @@
+
+/* Yaru dimensions for symbolic GTK window controls. */
+window.view headerbar windowcontrols {
+    margin: 0 4px;
+    border-spacing: 0;
+}
+
+window.view headerbar windowcontrols > button.image-button {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+window.view headerbar windowcontrols > button.image-button.minimize > image,
+window.view headerbar windowcontrols > button.image-button.maximize > image,
+window.view headerbar windowcontrols > button.image-button.close > image,
+window.view headerbar windowcontrols > button.image-button.minimize:backdrop > image,
+window.view headerbar windowcontrols > button.image-button.maximize:backdrop > image,
+window.view headerbar windowcontrols > button.image-button.close:backdrop > image {
+    min-width: 20px;
+    min-height: 20px;
+    padding: 2px;
+    margin: 0 3px;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--headerbar-fg-color);
+}
+
+@media (prefers-color-scheme: light) {
+    window.view headerbar windowcontrols > button.image-button.minimize > image,
+    window.view headerbar windowcontrols > button.image-button.maximize > image,
+    window.view headerbar windowcontrols > button.image-button.close > image,
+    window.view headerbar windowcontrols > button.image-button.minimize:backdrop > image,
+    window.view headerbar windowcontrols > button.image-button.maximize:backdrop > image,
+    window.view headerbar windowcontrols > button.image-button.close:backdrop > image {
+        background: alpha(var(--headerbar-fg-color), 0.1);
+    }
+}
+window.view headerbar windowcontrols > button.image-button.minimize:hover > image,
+window.view headerbar windowcontrols > button.image-button.maximize:hover > image,
+window.view headerbar windowcontrols > button.image-button.close:hover > image,
+window.view headerbar windowcontrols > button.image-button.minimize:backdrop:hover > image,
+window.view headerbar windowcontrols > button.image-button.maximize:backdrop:hover > image,
+window.view headerbar windowcontrols > button.image-button.close:backdrop:hover > image {
+    background: alpha(var(--headerbar-fg-color), 0.15);
+}
+
+window.view headerbar windowcontrols > button.image-button.minimize:active > image,
+window.view headerbar windowcontrols > button.image-button.maximize:active > image,
+window.view headerbar windowcontrols > button.image-button.close:active > image,
+window.view headerbar windowcontrols > button.image-button.minimize:backdrop:active > image,
+window.view headerbar windowcontrols > button.image-button.maximize:backdrop:active > image,
+window.view headerbar windowcontrols > button.image-button.close:backdrop:active > image {
+    background: alpha(var(--headerbar-fg-color), 0.25);
+}

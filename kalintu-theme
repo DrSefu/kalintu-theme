@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+projekt=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# Installierte Aufrufe speichern Sicherungen außerhalb des Programmcodes.
+# Im Entwicklungsbaum bleibt der historische Projektordner der Fallback.
+if [[ -r $projekt/scripts/core/common.sh ]]; then
+    # shellcheck source=scripts/core/common.sh
+    source "$projekt/scripts/core/common.sh"
+    if [[ $projekt == "$kalintu_install_dir" ]]; then
+        export KALINTU_BACKUP_DIR="$kalintu_backup_dir"
+    else
+        export KALINTU_BACKUP_DIR="$projekt/backups"
+    fi
+fi
+aktion=${1:-status}
+
+hilfe() {
+    cat <<'EOF'
+Kalintu Theme – Ubuntu-Desktopprofil für Kali GNOME
+
+Aufruf:
+  theme light       Helles Kalintu-Profil aktivieren
+  theme dark        Dunkles Kalintu-Profil aktivieren
+  theme device      GNOME-Systemmodus erkennen und anwenden
+  theme toggle      Zwischen Hell und Dunkel umschalten
+  theme status      Aktive Kerneinstellungen anzeigen
+  theme rollback    Rücknahmevorschau anzeigen
+
+GTK-Anwendungen nach einem Moduswechsel neu öffnen.
+EOF
+}
+
+case $aktion in
+    light|dark)
+        exec "$projekt/scripts/desktop/theme-mode.sh" "$aktion" --apply
+        ;;
+    device)
+        case $(gsettings get org.gnome.desktop.interface color-scheme) in
+            "'prefer-light'") modus=light ;;
+            "'prefer-dark'") modus=dark ;;
+            "'default'")
+                printf 'GNOME-Farbschema ist „System“ (default); aktiviere die passende Umgebungseinstellung.\n'
+                if [[ $(gsettings get org.gnome.desktop.interface gtk-theme) == *dark* ]]; then
+                    modus=dark
+                else
+                    modus=light
+                fi
+                ;;
+            *)
+                printf 'GNOME-Farbschema konnte nicht erkannt werden.\n' >&2
+                exit 1
+                ;;
+        esac
+        printf 'Erkannter Gerätemodus: %s\n' "$modus"
+        exec "$projekt/scripts/desktop/theme-mode.sh" "$modus" --apply
+        ;;
+    toggle)
+        case $(gsettings get org.gnome.desktop.interface color-scheme) in
+            "'prefer-light'") modus=dark ;;
+            "'prefer-dark'") modus=light ;;
+            *)
+                if [[ $(gsettings get org.gnome.desktop.interface gtk-theme) == *dark* ]]; then
+                    modus=light
+                else
+                    modus=dark
+                fi
+                ;;
+        esac
+        printf 'Wechsle zu: %s\n' "$modus"
+        exec "$projekt/scripts/desktop/theme-mode.sh" "$modus" --apply
+        ;;
+    status)
+        printf 'Farbschema:  '; gsettings get org.gnome.desktop.interface color-scheme
+        printf 'GTK-Theme:   '; gsettings get org.gnome.desktop.interface gtk-theme
+        printf 'Icons:       '; gsettings get org.gnome.desktop.interface icon-theme
+        printf 'Shell-Theme: '; gsettings get org.gnome.shell.extensions.user-theme name
+        profil=$(gsettings get org.gnome.Ptyxis default-profile-uuid)
+        profil=${profil//\'/}
+        printf 'Ptyxis-Stil: '; gsettings get org.gnome.Ptyxis interface-style
+        printf 'GNOME-Terminal-Stil: '; gsettings get org.gnome.Terminal.Legacy.Settings theme-variant
+        printf 'Ptyxis-Palette: '
+        dconf read "/org/gnome/Ptyxis/Profiles/$profil/palette"
+        ;;
+    rollback)
+        exec "$projekt/rollback.sh" --dry-run
+        ;;
+    -h|--help|help)
+        hilfe
+        ;;
+    *)
+        hilfe >&2
+        exit 2
+        ;;
+esac

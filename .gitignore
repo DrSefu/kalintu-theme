@@ -1,0 +1,30 @@
+# Rust build output
+/target/
+
+# Release artifacts
+/dist/
+/assets/wallpapers/*.xml
+
+# Private desktop state and visual evidence
+/backups/
+/screenshots/
+/references/*.png
+/references/*.jpg
+/references/*.jpeg
+
+# Local caches and generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# Local editor and environment files
+.env
+.env.*
+.idea/
+.vscode/
+*.swp
+
+# Historical local backup of project instructions
+/AGENTS.md.bak

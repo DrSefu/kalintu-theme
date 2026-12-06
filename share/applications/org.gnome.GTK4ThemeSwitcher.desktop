@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Kalintu Theme
+Comment=Switch GNOME, GTK, icons, wallpaper, and Ptyxis together
+Icon=preferences-desktop-theme
+Exec=kalintu-theme-switcher
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gnome.GTK4ThemeSwitcher
+Categories=Settings;DesktopSettings;GTK;
+Keywords=theme;light;dark;GNOME;GTK;Ptyxis;
+
