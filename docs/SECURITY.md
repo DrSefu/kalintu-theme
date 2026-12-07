@@ -1,16 +1,16 @@
-# Sicherheit
+# Security
 
-Sicherheitsprobleme bitte nicht als öffentliches Issue mit Zugangsdaten oder
-personenbezogenen Informationen melden. Für ein öffentliches Repository muss
-vor dem ersten Release die GitHub-Funktion „Private vulnerability reporting“
-aktiviert und hier der konkrete Meldeweg ergänzt werden.
+Do not report security issues publicly with credentials or personally
+identifiable information. Before the first release, GitHub's “Private
+vulnerability reporting” feature must be enabled for this public repository,
+and the specific reporting path must be added here.
 
-## Vertrauensgrenzen
+## Trust Boundaries
 
-- Referenzbilder und heruntergeladene Dokumente werden niemals ausgeführt.
-- `install.sh` akzeptiert keine beliebigen Paketquellen oder Download-URLs.
-- Release-Bootstrapper müssen Version und SHA-256 fest vorgeben.
-- Administrative Rechte gelten ausschließlich für die vorab simulierte
-  Paketinstallation.
-- PAM, sudoers, FIDO, Secure Boot, LUKS und Netzwerk sind unveränderlich.
+- Reference images and downloaded documents are never executed.
+- `install.sh` does not accept arbitrary package sources or download URLs.
+- Release bootstrappers must pin the version and SHA-256 checksum.
+- Administrative privileges are limited to the package installation that was
+  simulated beforehand.
+- PAM, sudoers, FIDO, Secure Boot, LUKS, and networking are immutable.
 

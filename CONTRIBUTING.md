@@ -1,9 +1,8 @@
-# Mitwirken
+# Contributing
 
-Bitte vor einer Änderung [`docs/PROJECT-WORKFLOW.md`](docs/PROJECT-WORKFLOW.md)
-lesen. Beiträge sollen klein, nachvollziehbar und reversibel sein. Neue
-visuelle Abweichungen benötigen eine offizielle Referenz und einen
-kontrollierten Screenshot. Neue Shell-Skripte verwenden `set -euo pipefail`,
-quoten Pfade, unterstützen einen nicht schreibenden Prüfmodus und dürfen keine
-persönlichen Pfade enthalten.
+Read [`docs/PROJECT-WORKFLOW.md`](docs/PROJECT-WORKFLOW.md) before making a
+change. Contributions should be small, traceable, and reversible. New visual
+deviations require an official reference and a controlled screenshot. New
+shell scripts must use `set -euo pipefail`, quote paths, support a non-writing
+check mode, and contain no personal paths.
 
