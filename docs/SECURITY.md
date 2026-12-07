@@ -1,9 +1,9 @@
 # Security
 
 Do not report security issues publicly with credentials or personally
-identifiable information. Before the first release, GitHub's “Private
-vulnerability reporting” feature must be enabled for this public repository,
-and the specific reporting path must be added here.
+identifiable information. Private vulnerability reporting is enabled for this
+public repository. Use the repository's [Security advisories page](https://github.com/DrSefu/kalintu-theme/security/advisories)
+and select **Report a vulnerability** to submit a private report.
 
 ## Trust Boundaries
 
