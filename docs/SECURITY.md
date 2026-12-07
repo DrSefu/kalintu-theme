@@ -14,3 +14,11 @@ and select **Report a vulnerability** to submit a private report.
   simulated beforehand.
 - PAM, sudoers, FIDO, Secure Boot, LUKS, and networking are immutable.
 
+## GitHub App Token Compatibility
+
+Kalintu does not currently parse or validate GitHub App installation tokens.
+GitHub is changing the installation-token format to a stateless `ghs_...`
+format that may be longer than current tokens. Future integrations and GitHub
+Actions must treat installation tokens as opaque values and must not assume a
+fixed prefix length or maximum length.
+
