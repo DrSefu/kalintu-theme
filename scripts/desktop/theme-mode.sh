@@ -50,7 +50,6 @@ fi
 
 # Resolve GNOME Terminal's default profile and mirror the selected Ptyxis
 # palette so both terminal applications present the same mode-specific colors.
-gnome_terminal_schema=org.gnome.Terminal.Legacy.Profile
 gnome_terminal_uuid=$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")
 gnome_terminal_path="/org/gnome/terminal/legacy/profiles:/:$gnome_terminal_uuid"
 gnome_terminal_palette=$(gresource extract "$(command -v ptyxis)" "/org/gnome/Ptyxis/palettes/$palette.palette" | python3 -c '

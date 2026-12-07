@@ -3,10 +3,12 @@
 
 kalintu_data_home=${XDG_DATA_HOME:-$HOME/.local/share}
 kalintu_state_home=${XDG_STATE_HOME:-$HOME/.local/state}
+# shellcheck disable=SC2034 # Exported to scripts that source this helper.
 kalintu_bin_home=${XDG_BIN_HOME:-$HOME/.local/bin}
 
 kalintu_install_dir=${KALINTU_INSTALL_DIR:-$kalintu_data_home/kalintu-theme}
 kalintu_state_dir=${KALINTU_STATE_DIR:-$kalintu_state_home/kalintu-theme}
+# shellcheck disable=SC2034 # Exported to scripts that source this helper.
 kalintu_backup_dir=${KALINTU_BACKUP_DIR:-$kalintu_state_dir/backups}
 
 info() {

@@ -8,12 +8,12 @@ backup_root=${KALINTU_BACKUP_DIR:-$projekt/backups}
 sicherung="$backup_root/gtk-cursor"
 modus=${1:---check}
 
-schluessel=gtk-cursor-theme-name
+schluessel='gtk-cursor-theme-name'
 vorher=breeze_cursors
 nachher=Yaru
 if [[ ${2:-} == --typografie ]]; then
     sicherung="$backup_root/gtk-typografie"
-    schluessel=gtk-font-name
+    schluessel='gtk-font-name'
     vorher='Ubuntu 11'
     nachher='Ubuntu Sans 11'
 elif (( $# > 1 )); then
